@@ -1,6 +1,7 @@
 import os,json,hmac,time,threading
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from pathlib import Path
+from urllib.parse import urlsplit
 secret=os.environ.get("CHAT_PASSWORD","")
 messages=[]
 lock=threading.Lock()
@@ -10,9 +11,9 @@ class Handler(BaseHTTPRequestHandler):
  def auth(self):
   return bool(secret) and hmac.compare_digest(self.headers.get("Authorization","").encode(),("Bearer "+secret).encode())
  def do_GET(self):
-  if self.path=="/health": return self.reply(200,"ok","text/plain")
-  if self.path=="/": return self.reply(200,Path(__file__).with_name("index.html").read_text(),"text/html")
-  if self.path=="/messages":
+  if urlsplit(self.path).path=="/health": return self.reply(200,"ok","text/plain")
+  if urlsplit(self.path).path in ("/","/index.html",""): return self.reply(200,Path(__file__).with_name("index.html").read_text(),"text/html")
+  if urlsplit(self.path).path=="/messages":
    if not self.auth(): return self.reply(401,"{}")
    with lock: return self.reply(200,json.dumps(messages,ensure_ascii=False))
   self.reply(404,"{}")
