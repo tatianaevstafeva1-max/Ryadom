@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Рядом — близкие люди</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<div id="auth" class="auth"><div class="login-card"><div class="brand"><span class="logo">р.</span> рядом</div><p class="motto">Близкие люди.<br>На любом расстоянии.</p><h1 id="auth-title">Войти в «Рядом»</h1><form id="auth-form">
+<label id="name-label" hidden>Ваше имя<input id="name" maxlength="80" autocomplete="name"></label>
+<label>Логин<input id="username" required maxlength="64" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Ваш логин"></label>
+<label>Пароль<input id="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+<label id="code-label" hidden>Код приглашения<input id="code" maxlength="160" autocomplete="off" autocapitalize="none"></label>
+<p class="hint" id="auth-note" hidden>Логин — латиницей, пароль — не менее 12 символов.</p><div id="auth-error" role="alert"></div><button class="primary" id="auth-button">Войти</button></form><button class="plain" id="switch-auth">У меня есть приглашение</button></div></div>
+<div id="app" class="shell" hidden>
+<aside id="sidebar" class="sidebar"><div class="brand"><span class="logo">р.</span> рядом</div><p class="motto">Близкие люди.<br>На любом расстоянии.</p><div class="side-head">НАШИ РАЗГОВОРЫ<button id="new-chat" aria-label="Создать чат" title="Создать чат">+</button></div><nav id="chat-list" aria-label="Чаты"></nav><button class="plain join" id="join">Принять приглашение</button><div class="side-bottom"><p><strong>Можно просто написать.</strong></p><p>Как прошёл день, что за окном или что сегодня на ужин.</p><div class="profile"><span id="profile"></span><button id="logout">Выйти</button></div></div></aside>
+<main class="chat"><header><button id="back" aria-label="К списку чатов">‹</button><div class="circle heart">♡</div><div class="header-title"><h1 id="chat-title">Наши разговоры</h1><p>Хорошо, что мы рядом</p></div><button id="size" aria-label="Изменить размер текста">Aa</button><button id="members">Участники</button></header>
+<div id="history" aria-live="polite"><div id="welcome"><div>♡</div><p>Для маленьких новостей и тёплых слов</p></div><button id="older" hidden>Загрузить более ранние сообщения</button><div id="messages"></div></div>
+<footer><div id="status" role="status"></div><div id="attachment" hidden><span id="file-name"></span><button id="remove-file" type="button">Убрать</button></div><form id="send"><label class="photo" title="Добавить фотографию"><input type="file" accept="image/*" id="photo" hidden><span aria-hidden="true">▧</span><span class="sr">Добавить фотографию</span></label><textarea id="message" aria-label="Написать сообщение" placeholder="Написать сообщение..." rows="1" maxlength="4000"></textarea><button class="primary" id="send-button">Отправить</button></form></footer></main></div>
+<dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button id="close-modal" aria-label="Закрыть">×</button></div><div id="modal-body"></div></dialog>
+</body></html>
